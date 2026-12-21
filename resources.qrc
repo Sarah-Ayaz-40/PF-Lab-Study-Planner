@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/new/prefix1">
+        <file>images/c1.png</file>
+        <file>images/cat_content.png</file>
+        <file>images/cat_ecstatic.png</file>
+        <file>images/cat_hungry.png</file>
+        <file>images/cat_starving.png</file>
+        <file>images/cat_wellfed.png</file>
+    </qresource>
+</RCC>
