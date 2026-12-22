@@ -18,8 +18,43 @@
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QGridLayout" name="gridLayout">
-    <item row="0" column="1">
+    <item row="0" column="0">
      <widget class="QTabWidget" name="tabWidget">
+      <property name="styleSheet">
+       <string notr="true">QMainWindow, QWidget {
+    background-color: #86A9BF;
+    color: #2B404F;
+    font-size: 18px;
+}
+QTabWidget::pane { border: none; }
+QTabBar::tab {
+    padding: 8px 18px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    margin-right: 2px;
+    border: 2px solid #4a6275;
+    border-bottom: none;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px
+}
+QTabBar::tab:selected { background: #2B404F; color: white; }
+QPushButton {
+    background-color: #f4a261;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+QProgressBar {
+    border: none;
+    background: #8598A1;
+    border-radius: 6px;
+    text-align: center;
+}
+QProgressBar::chunk { border-radius: 6px; }
+#hpBar::chunk  { background-color: #4F8F8D; }
+#expBar::chunk { background-color: #4F518F; }</string>
+      </property>
       <property name="currentIndex">
        <number>0</number>
       </property>
@@ -30,20 +65,20 @@
        <widget class="QLabel" name="catLabel">
         <property name="geometry">
          <rect>
-          <x>-10</x>
-          <y>0</y>
-          <width>250</width>
-          <height>250</height>
+          <x>50</x>
+          <y>20</y>
+          <width>150</width>
+          <height>171</height>
          </rect>
         </property>
         <property name="minimumSize">
          <size>
-          <width>250</width>
-          <height>250</height>
+          <width>150</width>
+          <height>150</height>
          </size>
         </property>
         <property name="text">
-         <string>TextLabel</string>
+         <string>CatPic</string>
         </property>
         <property name="scaledContents">
          <bool>true</bool>
@@ -56,7 +91,7 @@
         <property name="geometry">
          <rect>
           <x>350</x>
-          <y>40</y>
+          <y>50</y>
           <width>66</width>
           <height>18</height>
          </rect>
@@ -68,22 +103,25 @@
        <widget class="QProgressBar" name="hpBar">
         <property name="geometry">
          <rect>
-          <x>40</x>
-          <y>310</y>
-          <width>118</width>
+          <x>70</x>
+          <y>220</y>
+          <width>381</width>
           <height>23</height>
          </rect>
         </property>
         <property name="value">
          <number>100</number>
         </property>
+        <property name="format">
+         <string>%v /%m</string>
+        </property>
        </widget>
        <widget class="QProgressBar" name="expBar">
         <property name="geometry">
          <rect>
-          <x>40</x>
-          <y>350</y>
-          <width>118</width>
+          <x>70</x>
+          <y>250</y>
+          <width>381</width>
           <height>23</height>
          </rect>
         </property>
@@ -93,18 +131,73 @@
         <property name="value">
          <number>0</number>
         </property>
+        <property name="format">
+         <string>%v /%m</string>
+        </property>
        </widget>
        <widget class="QLabel" name="levelLabel">
         <property name="geometry">
          <rect>
           <x>350</x>
-          <y>150</y>
-          <width>66</width>
-          <height>18</height>
+          <y>80</y>
+          <width>121</width>
+          <height>20</height>
          </rect>
         </property>
         <property name="text">
          <string>TextLabel</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="HPHeading">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>220</y>
+          <width>31</width>
+          <height>31</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>HP:</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="EXPHeading">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>250</y>
+          <width>41</width>
+          <height>31</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>EXP:</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="CatStateHeading">
+        <property name="geometry">
+         <rect>
+          <x>260</x>
+          <y>50</y>
+          <width>81</width>
+          <height>18</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Cat State:</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="LevelHeading">
+        <property name="geometry">
+         <rect>
+          <x>290</x>
+          <y>80</y>
+          <width>51</width>
+          <height>18</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Level:</string>
         </property>
        </widget>
       </widget>
@@ -112,68 +205,7 @@
        <attribute name="title">
         <string>Tasks</string>
        </attribute>
-       <layout class="QGridLayout" name="gridLayout_2">
-        <item row="0" column="0" colspan="2">
-         <widget class="QPushButton" name="addTaskButtion">
-          <property name="text">
-           <string>Add Task</string>
-          </property>
-         </widget>
-        </item>
-        <item row="1" column="0" colspan="2">
-         <widget class="QLineEdit" name="taskTitleEdit">
-          <property name="text">
-           <string/>
-          </property>
-          <property name="placeholderText">
-           <string>Task Title</string>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="0">
-         <widget class="QComboBox" name="priorityCombo">
-          <item>
-           <property name="text">
-            <string>Low</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Medium</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>High</string>
-           </property>
-          </item>
-         </widget>
-        </item>
-        <item row="2" column="1">
-         <widget class="QDateEdit" name="dueDateEdit">
-          <property name="calendarPopup">
-           <bool>true</bool>
-          </property>
-          <property name="date">
-           <date>
-            <year>2026</year>
-            <month>12</month>
-            <day>15</day>
-           </date>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="0" colspan="2">
-         <widget class="QPushButton" name="completeButton">
-          <property name="text">
-           <string>Complete Selected</string>
-          </property>
-         </widget>
-        </item>
-        <item row="4" column="0" colspan="2">
-         <widget class="QListWidget" name="taskList"/>
-        </item>
-       </layout>
+       <layout class="QGridLayout" name="gridLayout_2"/>
       </widget>
       <widget class="QWidget" name="tab_5">
        <attribute name="title">

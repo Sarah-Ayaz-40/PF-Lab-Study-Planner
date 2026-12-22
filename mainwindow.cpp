@@ -15,7 +15,7 @@ void MainWindow::updateCatTab()
 {
     ui->hpBar->setValue(pet.hp);
     ui->expBar->setValue(pet.exp);
-    ui->levelLabel->setText("Level " + QString::number(pet.level));
+    ui->levelLabel->setText( QString::number(pet.level));
     QString files[5]  = {"ecstatic", "wellfed", "content", "hungry", "starving"};
     QString labels[5] = {"Ecstatic", "Well fed", "Content", "Hungry", "Starving"};
     int s = pet.state();
