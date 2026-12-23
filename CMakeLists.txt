@@ -11,7 +11,6 @@ qt_add_executable(PF_Lab_Project
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
-    task.h
     pet.h
 )
 
